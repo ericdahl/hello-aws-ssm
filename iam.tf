@@ -22,13 +22,13 @@ EOF
 
 resource "aws_iam_instance_profile" "ssm" {
   name = "ssm-instance-profile"
-  role = "${aws_iam_role.ssm.name}"
+  role = aws_iam_role.ssm.name
 }
 
 
 # AmazonEC2RoleforSSM minus S3
 resource "aws_iam_role_policy" "ssm" {
-  role = "${aws_iam_role.ssm.id}"
+  role   = aws_iam_role.ssm.id
   policy = <<EOF
 {
     "Version": "2012-10-17",
